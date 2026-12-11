@@ -55,6 +55,7 @@ extra_css:
 nav:
   - "Current Newsletter": index.md
   - "Past Newsletters":
+      - "November 2026": archive/November-2026.md
       - "October 2026": archive/October-2026.md
       - "September 2026": archive/September-2026.md
       - "August 2026": archive/August-2026.md

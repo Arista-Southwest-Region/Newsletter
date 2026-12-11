@@ -9,7 +9,7 @@ description: Stay up to date with the latest Arista EOS releases, security advis
 
 # Arista Southwest Region Newsletter
 
-Welcome to the November 2026 Newsletter for Arista customers in the U.S. Southwest Region! 
+Welcome to the December 2026 Newsletter for Arista customers in the U.S. Southwest Region! 
 
 We welcome your feedback on the newsletter. If you have any ideas or suggestions on how to improve the newsletter, please reach out to [southwest@arista.com](mailto:southwest@arista.com){: target="_blank" }.  
 
@@ -49,31 +49,30 @@ We welcome your feedback on the newsletter. If you have any ideas or suggestions
 
 ## Southwest Region Tech Tip of the Month
 
-!!! info "Troubleshooting Tech Tip: Live CLI Monitoring with EOS Watch"
+!!! info "Proactive Visibility: Catching Brownouts with CloudVision Connectivity Monitor"
     <div style="font-size: 1.15em; line-height: 1.5;" markdown>
     
-    Have you ever found yourself mashing the Up-Arrow and Enter over and over
-    again just to see if interface errors are climbing or if a BGP
-    neighbor finally came up?
+    Ever get a vague ticket that "the network feels slow," only to check
+    your interfaces and see everything is green and up/up?
 
-    Enter the **EOS `watch` command**—a built-in way to turn any `show`
-    command into a live, auto-refreshing dashboard right in your
-    terminal.
+    Enter **CloudVision Connectivity Monitor**—continuous, end-to-end
+    synthetic probing built right into EOS and visualized in real time
+    inside CloudVision.
 
-    **Why it matters:** Instead of flooding your scrollback buffer with
-    dozens of identical outputs and squinting to spot what changed,
-    `watch` refreshes the screen in place at an interval you choose.
-    Adding the `diff` keyword highlights the exact values that changed
-    since the last refresh, making incrementing counters, flapping
-    links, or converging routes jump right off the screen.
+    **Why it matters:** Link-up status does not guarantee application
+    health. Connectivity Monitor sends lightweight ICMP or HTTP probes
+    from your Arista switches to critical internal apps, gateways, or
+    external SaaS endpoints, streaming real-time **latency, jitter,
+    packet loss, and HTTP response times** straight into CloudVision.
+    Instead of guessing during a brownout, you get historical proof of
+    whether the issue is on your LAN, your ISP, or the remote app.
 
-    **Pro Tip:** Next time you are troubleshooting a live link or
-    watching a routing table converge, prefix your command with
-    `watch diff`. For example, run
-    `watch 2 diff show interfaces Ethernet1 counters errors` to refresh
-    every two seconds and highlight any new errors in real time. When
-    you are finished, press `Ctrl+C` to drop cleanly back to the
-    prompt!
+    **Pro Tip:** Open any monitored device in CloudVision and navigate
+    to **Connectivity Monitor** to view live and historical probe
+    metrics alongside your other telemetry. Pair it with CloudVision
+    **Event Notifications** to trigger an alert the moment packet loss
+    or latency crosses your threshold—so you can spot a degrading WAN
+    circuit before users even notice!
     </div>
 
 
@@ -83,188 +82,57 @@ We welcome your feedback on the newsletter. If you have any ideas or suggestions
 ---
 ## Featured Article
 
-### CloudVision Network Provisioning to Studios Migration Tool Workflow
-By: Morten Sefeld, Systems Engineer
+### Using ANTA to Evaluate Exposure to Security Vulnerabilities
+By: Shayne Kelly, Systems Engineer
 <br>
 
-CloudVision Network Provisioning has been expanded upon and advanced in our latest provisioning model, Studios Provisioning. You can easily and quickly migrate all of your configuration and software, as well as their device assignments, from the legacy Network Provisioning feature set to the Studios Provisioning feature set. 
+With the increase in security vulnerabilities because of the use of Artificial Intelligence and tools such as Mythos/Project Glasswing, it is becoming even more important to identify exposure to these vulnerabilities. Attacks are becoming more and more sophisticated and prevalent. As such, understanding which vulnerabilities you may be exposed to, is critical for Network Teams so they can respond appropriately and place resources where they are most needed. 
 
-In this article we will show you how we can migrate 6 devices including container and device assigned configlets and assigned EOS software, from Network Provisioning to Studios using the new Studios Migration Tool. 
+Arista has a wonderful Network Management Tool, CloudVision, that gives you real time data on exposure to bugs and vulnerabilities. In a previous newsletter article, we discussed how to remediate CVEs using Arista CloudVision, as part 1 of this discussion. But what if you don’t use CloudVision? How can you understand your exposure not just based upon the code that you are running on your devices, but also based upon the features that are in use and even the configuration of these features? 
 
-<br>
-**Migration tool**
+Arista also has a wonderful tool that can help with this, it is called ANTA PSIRT tool. ANTA stands for Arista Network Testing Automation. It was originally developed to run various tests to check for network readiness in automated deployments. But this same framework can be used to check for security vulnerabilities by executing tests on Arista Devices. This is the link to the ANTA homepage
 
-The tool is available to activate in CloudVision under Settings -> Feature. Search for “Studios - Network Provisioning Migration, and enable it for your organization.
+In this article, we will conclude our two part series on remediating CVEs on EOS devices by discussing the ANTA PSIRT CLI feature.
 
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-1.png)
-  <figcaption>Migration Tool Feature Toggle</figcaption>
-</figure> 
+!!! note "Missed Part 1?"
+    If you missed Part 1 on how to remediate CVEs using CloudVision, please review the **"October 2026"** Newsletter found in the **Past Newsletters** section on the top right of the page.
 
 <br>
+**Part 2: ANTA PSIRT**
 
-Once enabled you will the following a blue migration bar with a Start Migration button in both Network Provisioning and Studios
+The tests that are run are non-impacting. They run from a management server, or any physical or virtual machine that has access to the Arista Devices and is capable of executing python scripts. They basically consist of show commands and only require read-only access to the devices. The tests will check things like the hardware, device EOS version, running configuration and the configuration of various features (i.e. BGP, BFD, or device authentication configuration). Once these tests have been run the tool will evaluate the responses and then compile a report on the exposure of the devices that are in scope. 
 
+I have used this tool quite extensively with my customers that do not use CloudVision. I have found it is instrumental in evaluating the vulnerability landscape and allowing them to prioritize the devices that need to be upgraded. One thing I really like about the tool is that you can set the scope, in terms of which devices you want to test. For example, if all of your Spine Devices have essentially the same configuration (aside from things like IP addresses and hostname), you can target just one device from each Data Center or logical area. This allows you to have a smaller report that will provide insights across all devices in that same logical or architectural area in your network. 
 
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-2.png)
-  <figcaption>CloudVision Studios Migration Prompt</figcaption>
-</figure> 
-
-Before we start the actual migration, let us discover how the devices, containers and EOS images currently look in the Network Provisioning section.
-
-
-<br>
-**Containers**
-
-All 6 devices are organized under the Lab Devices container.
+As you can see from the screenshot below, the report that outputs does an excellent job of providing a concise output showing the vulnerabilities that were tested and the outcome of each test. You can clearly see the amount of devices each test was run against and how many are affected. 
 
 <br>
 
 <figure markdown="span">
-  ![First Pic](img/Nov-26-3.png)
-  <figcaption>Network Provisioning Managed Lab Device</figcaption>
+  ![First Pic](img/Dec-26-1.png)
+  <figcaption>ANTA Advisory Assessment Summary</figcaption>
 </figure> 
 
 <br>
-**Configlets**
 
-Each device has a device specific configlet assigned that is unique to itself, and resides in the Lab Devices container. The Lab Devices container is assigned 2 configlets, which are inherited by all 6 devices in the container. 
+The report also provides a detailed section on each vulnerability, the results of the test and recommended remediations for each vulnerability (see below): 
 
 <br>
 
 <figure markdown="span">
-  ![First Pic](img/Nov-26-4.png)
-  <figcaption>Network Provisioning Configlets</figcaption>
+  ![First Pic](img/Dec-26-2.png)
+  <figcaption>ANTA Detailed Summary of Security Advisory 0156</figcaption>
 </figure> 
 
 <br>
-**EOS Images**
 
-All 6 devices are vEOS lab devices and assigned vEOS-lab-4.32.3M via the Lab Devices Container. 
+In summation, this is a very efficient and effective tool to provide your team with the insights and information it needs to prioritize remediation for security vulnerabilities. Please reach out to your account team if you have any questions and would like to implement this tool in your environment. 
 
-<br>
+To learn more, click on the links below. 
 
-<figure markdown="span">
-  ![First Pic](img/Nov-26-5.png)
-  <figcaption>Network Provisioning Image Repository</figcaption>
-</figure> 
+- [ANTA PSIRT CLI Feature Usage](https://anta.arista.com/stable/security-advisory/usage/ ){ target="_blank" }
 
-<br>
-**Migration Steps**
-
-To begin the migration itself, click the blue Start Migration button and walk through the guide where you first will be presented some highlights of Studios such as Real-Time Collaboration, Automated Validation, Granular Access Control among other features.
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-6.png)
-  <figcaption>Migration to Studios - Steps Start</figcaption>
-</figure> 
-
-Click Next to proceed to the migration screen where the five migration steps are listed. 
-
-**Step-1.**  The migration tool automatically performs checks to ensure compatibility and a flawless migration. On successful checks the actual migration begins.
-
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-7.png)
-  <figcaption>Migration to Studios - Steps Complete</figcaption>
-</figure> 
-
-
-**Step-2.** Your devices are registered in the Inventory and Topology Studio. 
-
-**Step-3.** Configlets and containers are migrated into the Static Configuration Studio.
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-8.png)
-  <figcaption>Migration Configlet and Container Mappings</figcaption>
-</figure> 
-
-
-**Step-4.** In this final migration step all EOS images and ZTP setting are copied into the Software Management Studio 
-
-**Step-5.** Finish the migration. If all previous steps were successful you can review the automatically created migration workspace and submit it to complete the migration. 
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-9.png)
-  <figcaption>Migration Workspace Review in Studios</figcaption>
-</figure> 
-
-Please notice that no configuration or software updates are pushed onto the devices, as this is an internal CloudVision migration, and no devices running configuration will be touched during the process. 
-
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-10.png)
-  <figcaption>Migration Proposed Software Changes</figcaption>
-</figure> 
-
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-11.png)
-  <figcaption>Migration Proposed Configuration Changes</figcaption>
-</figure> 
-
-
-**Important.** Be aware that migration is a one time process and can not be re-run after successful completion. CloudVision is fully migrated to Studios and the Network Provisioning feature will be disabled and removed from the provisioning menu in CloudVision.
-
-<br>
-**Post Migration Checks**
-
-All 6 devices from Network Provisioning were successfully migrated and are active in the inventory and Topology Studio.
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-12.png)
-  <figcaption>Migration Device Validation</figcaption>
-</figure> 
-
-Containers and configlet assignments can be found in the Static Configuration Studio. Notice the Tenant and Lab Devices containers, and that Lab Devices have two configlets assigned, and each of the 6 devices have one configlet directly assigned. 
-
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-13.png)
-  <figcaption>Static Configuration Studio Container Tree</figcaption>
-</figure> 
-
-
-In Software Management Studio the vEOS-lab-4.32M EOS bundle is assigned the 6 devices exactly as previously in the image Repository.
-
-<br>
-
-<figure markdown="span">
-  ![First Pic](img/Nov-26-14.png)
-  <figcaption>Software Management Studio - Image to Device List Mapping Using Tags</figcaption>
-</figure> 
-
-
-
-This concludes the Network Provisioning to Studios migration. We have successfully migrated all configlets and images from the legacy Network Provisioning model into the enhanced Studios Workflow, distributing everything into the relevant studios.
-
-
-
-
-
-
-
+- [ANTA PSIRT CLI Feature Homepage](https://anta.arista.com/stable/){ target="_blank" }
 
 ---
  
