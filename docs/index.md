@@ -90,12 +90,12 @@ With the increase in security vulnerabilities because of the use of Artificial I
 
 Arista has a wonderful Network Management Tool, CloudVision, that gives you real time data on exposure to bugs and vulnerabilities. In a previous newsletter article, we discussed how to remediate CVEs using Arista CloudVision, as part 1 of this discussion. But what if you don’t use CloudVision? How can you understand your exposure not just based upon the code that you are running on your devices, but also based upon the features that are in use and even the configuration of these features? 
 
-Arista also has a wonderful tool that can help with this, it is called ANTA PSIRT tool. ANTA stands for Arista Network Testing Automation. It was originally developed to run various tests to check for network readiness in automated deployments. But this same framework can be used to check for security vulnerabilities by executing tests on Arista Devices. This is the link to the ANTA homepage
+Arista also has a wonderful tool that can help with this, it is called ANTA PSIRT tool. ANTA stands for Arista Network Testing Automation. It was originally developed to run various tests to check for network readiness in automated deployments. But this same framework can be used to check for security vulnerabilities by executing tests on Arista Devices. 
 
 In this article, we will conclude our two part series on remediating CVEs on EOS devices by discussing the ANTA PSIRT CLI feature.
 
 !!! note "Missed Part 1?"
-    If you missed Part 1 on how to remediate CVEs using CloudVision, please review the **"October 2026"** Newsletter found in the **Past Newsletters** section on the top right of the page.
+    If you missed Part 1 on how to remediate CVEs using CloudVision, please review the **"October 2026"** Newsletter found in the **Past Newsletters** section on the top left of the page.
 
 <br>
 **Part 2: ANTA PSIRT**
